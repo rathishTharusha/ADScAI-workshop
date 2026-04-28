@@ -11,6 +11,7 @@ type MenuItemLike = {
 export class MenuService {
   static async list() {
     return prisma.menuItem.findMany({
+      include: { tags: true },
       orderBy: [{ category: "asc" }, { name: "asc" }],
     });
   }
@@ -18,6 +19,16 @@ export class MenuService {
   static async listAvailableFromDb() {
     return prisma.menuItem.findMany({
       where: { available: true },
+      include: { tags: true },
+      orderBy: [{ category: "asc" }, { name: "asc" }],
+    });
+  }
+
+  /** Returns only available items with tags — used by the public menu page. */
+  static async listAvailableForMenu() {
+    return prisma.menuItem.findMany({
+      where: { available: true },
+      include: { tags: true },
       orderBy: [{ category: "asc" }, { name: "asc" }],
     });
   }

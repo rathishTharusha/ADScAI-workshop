@@ -18,6 +18,7 @@ export const POST = withAuth(async (req, ctx) => {
     userId: ctx.userId,
     items: body.items,
     notes: body.notes,
+    pickupTime: typeof body.pickupTime === "string" ? body.pickupTime : undefined,
   });
 
   return NextResponse.json(order, { status: 201 });
